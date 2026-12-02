@@ -116,7 +116,7 @@ Share what you know and learn something new through mutual skill exchange.
     </div>
 
     <?php if ($categories === []): ?>
-        <div class="empty-state">No active skill categories</div>
+        <div class="empty-state">No active skill categories are configured yet.</div>
     <?php else: ?>
         <div class="grid grid-3">
             <?php foreach ($categories as $cat): ?>
