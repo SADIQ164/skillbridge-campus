@@ -1,0 +1,37 @@
+# =============================================================================
+# SkillBridge Campus - Public Web Root Configuration (public/.htaccess)
+#
+# Preserves PHP execution for application pages while blocking directory
+# listings, hidden/sensitive files, and any script execution inside asset or
+# upload subdirectories.
+# =============================================================================
+
+Options -Indexes
+
+# Block hidden files and sensitive extensions if ever placed in public/
+<FilesMatch "(^\.|composer\.(json|lock)|\.(env|sql|log|ini|bak|sh|md))$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Prevent direct access to internal directories if DocumentRoot is misconfigured
+    RewriteRule ^(config|database|includes|storage|vendor)(/|$) - [F,L,NC]
+
+    # Prevent script execution inside any public upload/asset directories
+    # (Note: verification evidence is stored outside public/ in storage/verifications/)
+    RewriteRule ^(uploads|assets|css|js)/.*\.(php[0-9]?|phtml|phar|cgi|pl|py|sh)$ - [F,L,NC]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

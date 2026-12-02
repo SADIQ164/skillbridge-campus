@@ -1,0 +1,38 @@
+# =============================================================================
+# SkillBridge Campus - Root Apache Configuration (.htaccess)
+#
+# XAMPP Apache Requirements:
+#   1. In Apache httpd.conf, ensure "mod_rewrite" and "mod_headers" are enabled.
+#   2. Ensure the directory block for htdocs has "AllowOverride All".
+#   3. Recommended setup: configure a VirtualHost with DocumentRoot pointing
+#      directly to ".../skillbridge-campus/public".
+#   4. Fallback setup (copying directly into htdocs/skillbridge-campus/):
+#      the rules below block internal folders/files and route requests to public/.
+# =============================================================================
+
+Options -Indexes
+
+# Block hidden files (.env, .htaccess, .gitkeep), SQL scripts, logs, and project metadata
+<FilesMatch "(^\.|composer\.(json|lock)|README\.md|\.(sql|log|ini|bak|sh|env))$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct HTTP requests targeting internal directories (even via raw request line)
+    RewriteCond %{THE_REQUEST} \s/+[^\s]*/?(config|database|includes|storage|vendor)(/|\s|\?|$) [NC,OR]
+    RewriteCond %{REQUEST_URI} /(config|database|includes|storage|vendor)(/|$) [NC]
+    RewriteRule ^ - [F,L]
+
+    # Route external requests into public/ exactly once (prevents rewrite loops & preserves query strings)
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteCond %{REQUEST_URI} !/public(?:/|$) [NC]
+    RewriteRule ^(.*)$ public/$1 [QSA,L]
+</IfModule>

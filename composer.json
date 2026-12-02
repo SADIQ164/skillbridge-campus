@@ -1,0 +1,11 @@
+{
+  "name": "skillbridge/campus",
+  "description": "SkillBridge Campus - University Peer-to-Peer Skills Sharing and Learning Platform",
+  "type": "project",
+  "require": {
+    "php": ">=8.0",
+    "ext-mysqli": "*",
+    "ext-fileinfo": "*",
+    "phpmailer/phpmailer": "^7.2"
+  }
+}

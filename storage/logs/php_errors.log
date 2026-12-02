@@ -1,0 +1,15 @@
+[27-Nov-2026 17:33:08 UTC] [SkillBridge DB Connection Error] Unknown database 'skillbridge_campus'
+[27-Nov-2026 17:33:08 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown database 'skillbridge_campus' in C:\xampp\htdocs\skillbridge-campus\config\database.php:37
+Stack trace:
+#0 C:\xampp\htdocs\skillbridge-campus\config\database.php(37): mysqli->__construct('127.0.0.1', 'root', Object(SensitiveParameterValue), 'skillbridge_cam...', 3306)
+#1 C:\xampp\htdocs\skillbridge-campus\public\index.php(10): db()
+#2 {main}
+
+Next RuntimeException: Database connection failed. Check DB configuration and MySQL service status. in C:\xampp\htdocs\skillbridge-campus\config\database.php:43
+Stack trace:
+#0 C:\xampp\htdocs\skillbridge-campus\public\index.php(10): db()
+#1 {main}
+  thrown in C:\xampp\htdocs\skillbridge-campus\config\database.php on line 43
+[30-Nov-2026 02:11:07 UTC] [SkillBridge SMTP Error] PHPMailer is not installed. Run "composer install" in project root.
+[30-Nov-2026 02:14:47 UTC] [SkillBridge SMTP Error] To=brainscode2005@gmail.com Subject="Request Accepted: Photography" Error=SMTP Error: Could not connect to SMTP host.
+[30-Nov-2026 02:26:08 UTC] [SkillBridge SMTP Error] To=abdultawaab93@gmail.com Subject="SkillBridge Campus - Email Test" Error=SMTP Error: Could not connect to SMTP host.
