@@ -162,5 +162,6 @@ Ensure `storage/logs`, `storage/mail_logs`, `storage/rate_limits`, and `storage/
    - Finish all sessions, then verify **only the skill provider** sees and can submit **"Mark Learning Request Completed"** (`learning_requests.status = 'Completed'`).
 9. **Optional Skill Verification & Private Evidence:** Upload a PDF/JPG/PNG via `student/verification_request.php`, confirm unverified listings remained usable beforehand, attempt duplicate `Pending` upload (blocked), open `admin/evidence.php?verification_id=...` as Student (redirected/denied) vs Admin (loads file), and test Reject -> Resubmit -> Approve (`Verified` badge appears only when latest record is `Approved`).
 10. **Misconduct Reports & Account Suspension:** Report a peer in `student/report_user.php` (confirm self-report blocked), update status and `admin_notes` in `admin/reports.php`, and verify suspending a student in `admin/students.php` immediately prevents login and invalidates their active session.
+11. this is a practice contribution to SkillBridge Campus documentation.
 
 
