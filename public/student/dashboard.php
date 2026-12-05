@@ -114,7 +114,7 @@ $activeNav = 'dashboard';
 require_once dirname(__DIR__, 2) . '/includes/header.php';
 ?>
 
-<div class="main-header">
+<div class="page-header">
     <div>
         <h1>Welcome, <?= e($student['full_name']) ?></h1>
         <p class="muted" style="margin: 0.25rem 0 0;">
