@@ -1,0 +1,6 @@
+# Environment variables 
+.env
+# Dependencies
+/vendor/
+# Private storage
+/storage/mail_logs/
